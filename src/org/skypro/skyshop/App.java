@@ -1,18 +1,20 @@
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
-import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
 
     public static void main(String[] args) {
 
-        Product apples = new Product("Яблоки", 70);
-        Product tomatoes = new Product("Помидоры", 250);
-        Product cucumbers = new Product("Огурцы", 150);
-        Product bread = new Product("Хлеб", 60);
-        Product milk = new Product("Молоко", 50);
-        Product coffee = new Product("Кофе", 450);
+        SimpleProduct apples = new SimpleProduct("Яблоки", 70);
+        SimpleProduct tomatoes = new SimpleProduct("Помидоры", 250);
+        SimpleProduct cucumbers = new SimpleProduct("Огурцы", 150);
+        SimpleProduct bread = new SimpleProduct("Хлеб", 60);
+        SimpleProduct milk = new SimpleProduct("Молоко", 50);
+        SimpleProduct coffee = new SimpleProduct("Кофе", 450);
 
         // Создание корзины
         ProductBasket basket = new ProductBasket();
@@ -51,16 +53,18 @@ public class App {
         // Поиск товара по имени в пустой корзине
         basket.containsProduct("Яблоки");
 
+        FixPriceProduct iceCream = new FixPriceProduct("Мороженное");
+        DiscountedProduct mandarins = new DiscountedProduct("Мандарины",250,20);
 
+        // Добавление продукта в корзину
+        basket.addProduct(apples);
+        basket.addProduct(tomatoes);
+        basket.addProduct(cucumbers);
+        basket.addProduct(iceCream);
+        basket.addProduct(mandarins);
 
-
-
-
-
-
-
-
-
+        // Печать содержимого корзины с несколькими товарами и общей стоимости корзины
+        basket.printProductBasket();
 
 
 

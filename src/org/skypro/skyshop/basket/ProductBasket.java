@@ -42,13 +42,19 @@ public class ProductBasket {
             System.out.println("В корзине пусто."); // Сообщение о пустой корзине
             return;
         }
+        int specialProductsCount = 0; // Счетчик специальных товаров
 
         for (int i = 0; i < currentIndex; i++) {
             if (products[i] != null) {
-                System.out.println(products[i].getProductName() + ": " + products[i].getPrice()); // Печать имени и стоимости продукта
+                System.out.println(products[i]); // Печать строкового представления продукта
+
+                if (products[i].isSpecial()) {
+                    specialProductsCount++;
+                }
             }
         }
         System.out.println("Итого: " + getTotalPrice()); // Печать общей стоимости корзины
+        System.out.println("Специальных товаров: " + specialProductsCount); // Печать количества специальных товаров
     }
 
     // Метод, проверяющий продукт в корзине по имени

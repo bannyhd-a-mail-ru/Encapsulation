@@ -1,21 +1,26 @@
 package org.skypro.skyshop.product;
 
-public class Product {
+public abstract class Product {
 
     private String productName;
-    private int price;
+
 
     //Конструктор
-    public Product(String productName, int price) {
+    public Product(String productName) {
         this.productName = productName;
-        this.price = price;
+
     }
     //Геттеры
     public String getProductName() {
         return productName;
     }
 
-    public int getPrice() {
-        return price;
+    // Абстрактный метод для получения цены
+    public abstract int getPrice();
+
+    public boolean isSpecial() {
+        return false; // По умолчанию, обычный товар не специальный
     }
+
+
 }
