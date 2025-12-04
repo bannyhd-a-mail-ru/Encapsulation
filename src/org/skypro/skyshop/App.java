@@ -4,6 +4,11 @@ import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.article.Article;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
+import java.util.Arrays;
+
 
 public class App {
 
@@ -66,5 +71,37 @@ public class App {
         // Печать содержимого корзины с несколькими товарами и общей стоимости корзины
         basket.printProductBasket();
 
+
+        // Создание SearchEngine и добавление продуктов
+        SearchEngine searchEngine = new SearchEngine(10);
+        searchEngine.add(apples);
+        searchEngine.add(tomatoes);
+        searchEngine.add(cucumbers);
+        searchEngine.add(bread);
+        searchEngine.add(milk);
+        searchEngine.add(coffee);
+        searchEngine.add(iceCream);
+        searchEngine.add(mandarins);
+
+        // Создание и добавление статей в SearchEngine
+        Article article1 = new Article("Польза овощей", "Овощи полезны для здоровья.");
+        Article article2 = new Article("Кофе и его влияние", "Кофе может быть хорош для концентрации.");
+        Article article3 = new Article("Технология выращивания помидоров", "Как вырастить помидоры на даче.");
+
+        searchEngine.add(article1);
+        searchEngine.add(article2);
+        searchEngine.add(article3);
+
+        // Демонстрация поиска
+        String[] searchTerms = {"Яблоки", "Кофе", "Помидоры", "Мандарины", "Огурцы"};
+
+        for (String term : searchTerms) {
+            System.out.println("Результаты поиска для термина " + term + ":");
+            Searchable[] results = searchEngine.search(term);
+            System.out.println(Arrays.toString(results));
+            System.out.println(); // Печатаем пустую строку для разделения результатов
+        }
     }
-}
+
+    }
+
