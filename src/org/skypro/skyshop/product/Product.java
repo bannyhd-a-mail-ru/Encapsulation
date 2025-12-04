@@ -1,6 +1,8 @@
 package org.skypro.skyshop.product;
 
-public abstract class Product {
+import org.skypro.skyshop.search.Searchable;
+
+public abstract class Product implements Searchable {
 
     private String productName;
 
@@ -20,6 +22,27 @@ public abstract class Product {
 
     public boolean isSpecial() {
         return false; // По умолчанию, обычный товар не специальный
+    }
+
+    // Реализация метода интерфейса Searchable
+    @Override
+    public String getSearchTerm() {
+        return productName; // Возвращаем имя товара как термина поиска
+    }
+
+    @Override
+    public String getContentType() {
+        return "PRODUCT"; // Возвращаем тип PRODUCT
+    }
+
+    @Override
+    public String getName() {
+        return productName; // Метод для получения имени объекта
+    }
+
+    @Override
+    public String toString() {
+        return productName; // Переопределяем toString для возвращения названия товара
     }
 
 
